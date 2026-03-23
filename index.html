@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>表1 入力フォーム</title>
+
+<!-- Apple風デザイン用 -->
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    background: #f2f2f7;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 420px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+    color: #555;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  textarea {
+    height: 80px;
+  }
+  .switch-area {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .switch-area label {
+    margin: 0 10px 0 0;
+  }
+  .segmented {
+    display: flex;
+    margin-bottom: 16px;
+  }
+  .segmented button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #007aff;
+    background: #fff;
+    color: #007aff;
+    font-size: 16px;
+    border-right: none;
+  }
+  .segmented button:last-child {
+    border-right: 1px solid #007aff;
+  }
+  .segmented .active {
+    background: #007aff;
+    color: #fff;
+  }
+  button.submit {
+    width: 100%;
+    padding: 14px;
+    background: #007aff;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>表1 入力フォーム</h1>
+
+  <!-- A：日付 -->
+  <label>日付</label>
+  <input type="date" id="A">
+
+  <!-- B：チェック -->
+  <div class="switch-area">
+    <label>チェック</label>
+    <input type="checkbox" id="B" style="transform: scale(1.4);">
+  </div>
+
+  <!-- C：選択肢 -->
+  <label>選択（かずほ / ゆかり）</label>
+  <div class="segmented">
+    <button id="C1" class="active" onclick="selectC('かずほ')">かずほ</button>
+    <button id="C2" onclick="selectC('ゆかり')">ゆかり</button>
+  </div>
+
+  <!-- D：金額 -->
+  <label>金額（￥）</label>
+  <input type="number" id="D" placeholder="金額を入力">
+
+  <!-- E：メモ -->
+  <label>メモ</label>
+  <textarea id="E"></textarea>
+
+  <button class="submit" onclick="submitForm()">送信</button>
+</div>
+
+<script>
+let selectedC = "かずほ";
+
+function selectC(value) {
+  selectedC = value;
+  document.getElementById("C1").classList.remove("active");
+  document.getElementById("C2").classList.remove("active");
+
+  if (value === "かずほ") {
+    document.getElementById("C1").classList.add("active");
+  } else {
+    document.getElementById("C2").classList.add("active");
+  }
+}
+
+async function submitForm() {
+  const data = {
+    A: document.getElementById("A").value,
+    B: document.getElementById("B").checked,
+    C: selectedC,
+    D: document.getElementById("D").value,
+    E: document.getElementById("E").value,
+  };
+
+  const res = await fetch(https://script.google.com/macros/s/AKfycbyH1rS8AGLHjV1zu3yxCv_myuPddoOPb-XYlWJJXMkljfM9k15lq6J_IVLgZe6wWHc1/exec
+, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+
+  alert("送信しました！");
+}
+</script>
+
+</body>
+</html>
